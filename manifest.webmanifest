@@ -1,10 +1,10 @@
 {
-  "id": "/project-hub/",
+  "id": "/Project-Hub/",
   "name": "Project Hub",
   "short_name": "Project Hub",
   "description": "Personal productivity, project tracking and reminders",
-  "start_url": "/project-hub/",
-  "scope": "/project-hub/",
+  "start_url": "/Project-Hub/",
+  "scope": "/Project-Hub/",
   "display": "standalone",
   "background_color": "#142440",
   "theme_color": "#142440",

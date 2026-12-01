@@ -6,7 +6,7 @@ for(const el of sections){if(!el.dataset.section){const h=el.querySelector('h2')
 const tabs={all:['schedule','log','stats','tasks','history','reminders'],log:['log','history'],tasks:['tasks'],stats:['stats','history'],reminders:['reminders']};
 for(const btn of document.querySelectorAll('[data-tab]'))btn.onclick=()=>{for(const b of document.querySelectorAll('[data-tab]'))b.classList.toggle('active',b===btn);sections.forEach(el=>el.hidden=!tabs[btn.dataset.tab].includes(el.dataset.section));};
 let deferred;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;by('installApp').hidden=false;});by('installApp').onclick=async()=>{if(deferred){await deferred.prompt();deferred=null;by('installApp').hidden=true;}};
-const regPromise='serviceWorker' in navigator?navigator.serviceWorker.register('/project-hub/sw.js', {scope:'/project-hub/', updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).catch(e=>{status('Service worker unavailable: '+e.message);return null;}):Promise.resolve(null);
+const regPromise='serviceWorker' in navigator?navigator.serviceWorker.register('/Project-Hub/sw.js', {scope:'/Project-Hub/', updateViaCache:'none'}).then(()=>navigator.serviceWorker.ready).catch(e=>{status('Service worker unavailable: '+e.message);return null;}):Promise.resolve(null);
 async function subscription(){const reg=await regPromise;return reg?.pushManager?reg.pushManager.getSubscription():null;}
 function showSub(sub){by('subscription').value=sub?JSON.stringify(sub.toJSON()):'';if(sub)status('This device is subscribed. Configure the GitHub secret and workflow to receive scheduled push.');}
 subscription().then(showSub).catch(()=>{});
