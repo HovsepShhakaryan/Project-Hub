@@ -1,0 +1,8 @@
+'use strict';
+const CACHE='project-hub-pwa-v1', ROOT=new URL('./',self.location.href).href;
+const FILES=['./','./index.html','./pwa.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png'];
+self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('project-hub-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
+self.addEventListener('fetch',event=>{if(event.request.method!=='GET'||!event.request.url.startsWith(ROOT))return;event.respondWith(fetch(event.request).then(response=>{if(response.ok&&FILES.some(f=>new URL(f,ROOT).href===event.request.url)){const copy=response.clone();caches.open(CACHE).then(c=>c.put(event.request,copy)).catch(()=>{});}return response;}).catch(async()=>{const cached=await caches.match(event.request);return cached||(event.request.mode==='navigate'?await caches.match('./index.html'):null)||Response.error();}));});
+self.addEventListener('push',event=>{let d={};try{d=event.data?.json()||{};}catch(e){}event.waitUntil(self.registration.showNotification(d.title||'Project Hub',{body:d.body||'Time to check your projects.',icon:'./icons/icon-192.png',tag:d.tag||'hub-reminder',data:{url:ROOT}}));});
+self.addEventListener('notificationclick',event=>{event.notification.close();event.waitUntil(self.clients.matchAll({type:'window',includeUncontrolled:true}).then(cs=>{const c=cs.find(c=>c.url.startsWith(ROOT));return c?c.focus():self.clients.openWindow(ROOT);}));});
