@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='project-hub-pwa-v2', ROOT=new URL('./',self.location.href).href;
+const CACHE='project-hub-pwa-v3', ROOT=new URL('./',self.location.href).href;
 const FILES=['./','./index.html','./pwa.js','./manifest.webmanifest','./icons/icon-192.png','./icons/icon-512.png','./icons/apple-touch-icon.png'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(FILES)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',event=>event.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith('project-hub-pwa-')&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));
